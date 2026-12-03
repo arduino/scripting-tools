@@ -8,10 +8,8 @@ package conditional
 
 import (
 	"fmt"
-	"os"
-	"strings"
 
-	"github.com/arduino/go-paths-helper"
+	"github.com/arduino/scripting-tools/internal/scripts"
 )
 
 type conditionalScript struct {
@@ -108,18 +106,5 @@ func parseCondition(tokens []string) (bool, []string, error) {
 }
 
 func runCmd(cmd []string) error {
-	if len(cmd) == 0 {
-		return fmt.Errorf("command cannot be empty")
-	}
-	fmt.Printf("Running command: %s\n", strings.Join(cmd, " "))
-	proc, err := paths.NewProcess(nil, cmd...)
-	if err != nil {
-		return fmt.Errorf("failed to create process: %w", err)
-	}
-	proc.RedirectStderrTo(os.Stderr)
-	proc.RedirectStdoutTo(os.Stdout)
-	if err := proc.Run(); err != nil {
-		return fmt.Errorf("command failed: %w", err)
-	}
-	return nil
+	return scripts.RunCommand(cmd)
 }
