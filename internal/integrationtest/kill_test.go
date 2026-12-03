@@ -109,7 +109,10 @@ func TestKillFromArduinoCLIKillsSubprocesses(t *testing.T) {
 	// Unix, its whole process group; on Windows, its whole process tree).
 	cancel()
 	select {
-	case <-result:
+	case err := <-result:
+		if err == nil {
+			t.Fatalf("scripting-tools terminated without error, expected it to be killed")
+		}
 	case <-time.After(10 * time.Second):
 		t.Fatal("scripting-tools has not been killed")
 	}
