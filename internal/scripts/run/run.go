@@ -8,10 +8,8 @@ package run
 
 import (
 	"fmt"
-	"os"
-	"strings"
 
-	"github.com/arduino/go-paths-helper"
+	"github.com/arduino/scripting-tools/internal/scripts"
 )
 
 type runScript struct {
@@ -38,15 +36,5 @@ func (s *runScript) Run(args []string) error {
 	if len(args) == 0 {
 		return fmt.Errorf("expected command")
 	}
-	fmt.Printf("Running command: %s\n", strings.Join(args, " "))
-	proc, err := paths.NewProcess(nil, args...)
-	if err != nil {
-		return fmt.Errorf("failed to create process: %w", err)
-	}
-	proc.RedirectStderrTo(os.Stderr)
-	proc.RedirectStdoutTo(os.Stdout)
-	if err := proc.Run(); err != nil {
-		return fmt.Errorf("command failed: %w", err)
-	}
-	return nil
+	return scripts.RunCommand(args)
 }
